@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Web Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#f8f1eb,#f3e5d8,#e6d3c4);
+    color:#5c4033;
+}
+
+/* HEADER */
+header{
+    background:#d9b8a7;
+    padding:30px;
+    text-align:center;
+    color:white;
+}
+
+header h1{
+    font-family:'Playfair Display', serif;
+    font-size:2.5rem;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    background:#cfa998;
+    padding:15px;
+}
+
+nav button{
+    background:none;
+    border:none;
+    color:white;
+    margin:8px 20px;
+    font-size:16px;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav button:hover{
+    color:#5c4033;
+}
+
+/* SECTIONS */
+.section{
+    display:none;
+    max-width:1000px;
+    margin:40px auto;
+    padding:30px;
+}
+
+.active{
+    display:block;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* HOME */
+.home-content{
+    text-align:center;
+}
+
+.home-content h2{
+    font-family:'Playfair Display', serif;
+    margin-bottom:15px;
+}
+
+/* FORM */
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+input, textarea{
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    background:#f3e1d9;
+}
+
+button.submit-btn{
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#b88a78;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button.submit-btn:hover{
+    background:#9c6f5e;
+}
+
+/* TODO */
+.todo-input{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    background:#f3e1d9;
+    padding:10px;
+    margin-bottom:8px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.delete-btn{
+    background:#9c6f5e;
+    border:none;
+    color:white;
+    padding:5px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#d9b8a7;
+    color:white;
+    margin-top:40px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .todo-input{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Web Interface</h1>
+    <p>Modern Responsive Design with Interactive Features</p>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('contact')">Contact</button>
+    <button onclick="showSection('todo')">To-Do List</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <div class="card home-content">
+        <h2>Welcome to Our Professional Web Platform</h2>
+        <p>
+            This responsive web application demonstrates modern front-end 
+            development practices through structured layout design, clean 
+            visual aesthetics, and interactive user components. The interface 
+            is built using HTML, CSS, and JavaScript while maintaining a refined 
+            nude color palette consisting of cream, beige, and brown tones.
+        </p>
+        <p>
+            The project highlights essential development skills including 
+            responsive design implementation, form validation techniques, 
+            and dynamic content management. Use the navigation menu above 
+            to explore the available sections.
+        </p>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+    <div class="card">
+        <h2>Contact Form</h2>
+        <p style="margin-bottom:20px;">
+            We value professional and structured communication. Kindly complete 
+            the form below with accurate information. All fields are required 
+            to ensure proper validation and successful submission of your inquiry.
+        </p>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Enter your full name" required>
+            <input type="email" id="email" placeholder="Enter your professional email address" required>
+            <textarea id="message" rows="4" placeholder="Enter your message or inquiry" required></textarea>
+            <button type="submit" class="submit-btn">Submit Inquiry</button>
+        </form>
+    </div>
+</div>
+
+<!-- TODO -->
+<div id="todo" class="section">
+    <div class="card">
+        <h2>Task Management Dashboard</h2>
+        <p style="margin-bottom:20px;">
+            This interactive task management module enables users to efficiently 
+            organize daily objectives and priorities. Add tasks below and manage 
+            them dynamically to maintain productivity and structured workflow.
+        </p>
+
+        <div class="todo-input">
+            <input type="text" id="taskInput" placeholder="Enter a new task or objective">
+            <button class="submit-btn" onclick="addTask()">Add Task</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+</div>
+
+<footer>
+    © 2026 | Designed & Developed as a Professional Front-End Demonstration Project
+</footer>
+
+<script>
+
+/* Navigation Function */
+function showSection(sectionId){
+    let sections = document.querySelectorAll(".section");
+    sections.forEach(section => {
+        section.classList.remove("active");
+    });
+    document.getElementById(sectionId).classList.add("active");
+}
+
+/* Form Validation */
+document.getElementById("contactForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(name === "" || email === "" || message === ""){
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    if(!email.match(emailPattern)){
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    alert("Your inquiry has been submitted successfully.");
+    document.getElementById("contactForm").reset();
+});
+
+/* To-Do List */
+function addTask(){
+    let taskInput = document.getElementById("taskInput");
+    let taskValue = taskInput.value.trim();
+
+    if(taskValue === ""){
+        alert("Please enter a task before adding.");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    let span = document.createElement("span");
+    span.textContent = taskValue;
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
+
+    deleteBtn.onclick = function(){
+        li.remove();
+    };
+
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    document.getElementById("taskList").appendChild(li);
+    taskInput.value = "";
+}
+
+</script>
+
+</body>
+</html>

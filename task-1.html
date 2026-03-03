@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aesthetic Single Page Website</title>
+
+<style>
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body */
+body {
+    background: linear-gradient(135deg, #f8f1eb, #f3e5d8, #e6d3c4);
+    color: #5c4033;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #d9b8a7;
+    color: white;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    background: #cfa998;
+    padding: 15px;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #5c4033;
+}
+
+/* Sections */
+section {
+    display: none;
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Home */
+#home img {
+    display: block;
+    max-width: 100%;
+    margin: 20px auto;
+    border-radius: 15px;
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;   /* Makes all images same size */
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+}
+
+/* Contact */
+#contact .form-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+#contact input, 
+#contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+#contact input[type="submit"] {
+    background: #b88a78;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contact input[type="submit"]:hover {
+    background: #9c6f5e;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #d9b8a7;
+    color: white;
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Single Page Website</h1>
+    <h3>Home • Gallery • Contact</h3>
+</header>
+
+<nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('gallery')">Gallery</a>
+    <a onclick="showSection('contact')">Contact</a>
+</nav>
+
+<!-- Home -->
+<section id="home">
+    <h2>Welcome</h2>
+    <p>This single-page website demonstrates an aesthetic design.</p>
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Nature Image">
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+    <h2>Nature Gallery</h2>
+
+    <div class="gallery-grid">
+        <img src="p9.jpg" alt="Mountains">
+        <img src="p10.jpg" alt="Forest">
+        <img src="p7.jpg" alt="Lake">
+        <img src="p11.jpg" alt="Beach">
+        <img src="p12.jpg" alt="Sunset">
+        <img src="p8.jpg" alt="River">
+        <img src="p13.jpg" alt="Flowers">
+        <img src="p14.jpg" alt="Moon">
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <div class="form-box">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <input type="submit" value="Send">
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Single Page Website</p>
+</footer>
+
+<script>
+function showSection(sectionId) {
+    const sections = document.querySelectorAll("section");
+    sections.forEach(section => section.style.display = "none");
+    document.getElementById(sectionId).style.display = "block";
+}
+
+// Show Home by default
+showSection("home");
+
+// Contact Form Submit Alert
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault(); 
+    alert("Thank you! Your message has been submitted successfully.");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
